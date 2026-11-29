@@ -1,5 +1,5 @@
 {
-  "count": 343,
+  "count": 344,
   "posts": [
     {
       "activity_id": "7514914698069434368",
@@ -12,6 +12,22 @@
       "filed_at": "~3w before 2026-11-06",
       "post_text": "𝗚𝗲𝘁𝘁𝗶𝗻𝗴 𝗮𝗻 𝗟𝗟𝗠 𝗿𝘂𝗻𝗻𝗶𝗻𝗴 𝗼𝗻 𝗞𝘂𝗯𝗲𝗿𝗻𝗲𝘁𝗲𝘀 𝘁𝗮𝗸𝗲𝘀 𝗮𝗻 𝗮𝗳𝘁𝗲𝗿𝗻𝗼𝗼𝗻.\nRunning a fleet of them for real users is a different job.\n\nOnce more than one team is calling your models, you have to answer questions like these:\n\n↳ Who is allowed to call which model?\n↳ What stops one team from burning the whole budget?\n↳ Which replica has room in its KV cache for the next request?\n↳ What happens when every GPU is busy, or a node drops halfway through a rollout?\n\nI wrote up a reference architecture that gives each of those problems to the component that's actually good at it:\n\n→ 𝗟𝗶𝘁𝗲𝗟𝗟𝗠: keys, teams, budgets and rate limits\n→ 𝗘𝗻𝘃𝗼𝘆 𝗔𝗜 𝗚𝗮𝘁𝗲𝘄𝗮𝘆: routes by model name and meters tokens\n→ 𝗹𝗹𝗺-𝗱: picks the replica using queue depth, KV cache and prefix-cache locality\n→ 𝗞𝗦𝗲𝗿𝘃𝗲: manages the model lifecycle\n→ 𝘃𝗟𝗟𝗠: generates the tokens\n→ 𝗣𝗿𝗼𝗺𝗲𝘁𝗵𝗲𝘂𝘀 + 𝗞𝗘𝗗𝗔: scale on inference pressure instead of CPU\n\n━━━━━━━━━━\n\n𝗔𝗹𝘀𝗼 𝗶𝗻𝘀𝗶𝗱𝗲:\n✓ Sizing model weights and KV cache together\n✓ Why pods shouldn't pull weights from Hugging Face on every restart\n✓ The metrics worth alerting on\n✓ The order I'd roll it out in (𝘰𝘯𝘦 𝘭𝘢𝘺𝘦𝘳 𝘢𝘵 𝘢 𝘵𝘪𝘮𝘦, 𝘯𝘰𝘵 𝘦𝘷𝘦𝘳𝘺𝘵𝘩𝘪𝘯𝘨 𝘢𝘵 𝘰𝘯𝘤𝘦)\n\nFair warning: it's a 26 minute read, with manifests.\n\n🔗 Link in the first comment 👇\n#Kubernetes #LLM #MLOps #vLLM #KServe #PlatformEngineering",
       "images": [],
+      "summary_html": "",
+      "number": 344
+    },
+    {
+      "activity_id": "7532386789223743488",
+      "title": "Intake summary: DCGM vs Triton vs KServe (Mohsen Mostafa)",
+      "headline": "People mix up DCGM, Triton Inference Server, and KServe because they all sit around GPU workloads—but they operate at completely different layers of the stack and solve different problems.",
+      "author": "Mohsen Mostafa",
+      "author_url": "https://eg.linkedin.com/in/mohsen-mostafa-20526718b",
+      "canonical_url": "https://www.linkedin.com/posts/mohsen-mostafa-20526718b_mlops-aiengineering-inference-activity-7532386789223743488-D5hf",
+      "published_at": "2026-11-28T10:15:55.529Z",
+      "filed_at": "2026-11-29T14:12:26Z",
+      "post_text": "People mix up DCGM, Triton Inference Server, and KServe because they all sit around GPU workloads—but they operate at completely different layers of the stack and solve different problems. Treating them as interchangeable is how you end up with blind spots on hardware health, wasted GPU cycles, or brittle Kubernetes serving.\n\nHere is how I draw the line between them when architecting production systems:\n\n1. NVIDIA DCGM (Data Center GPU Manager) — Hardware health, telemetry & diagnostics Use DCGM when you need to know what the silicon itself is doing and whether a node is actually healthy enough to run workloads.\nWatches ECC memory errors, thermals, power draw, SM occupancy, NVLink/PCIe health, and XID errors.\nRuns active diagnostics/health checks before or during jobs so a degraded GPU doesn't silently poison training or tank p99 inference latency.\nFeeds Prometheus/Grafana metrics to your cluster observability stack. If a model is slow or a job fails, DCGM tells you whether the hardware or interconnect is lying to you.\n\n2. Triton Inference Server — Model execution, batching & runtime efficiencyUse Triton when you need to squeeze throughput and low latency out of one or more models on a GPU.\nRuns multiple frameworks side by side (TensorRT, ONNX Runtime, PyTorch, vLLM/TensorRT-LLM backends, Python) behind unified HTTP/gRPC endpoints.\nHandles dynamic batching, concurrent model execution, ensemble pipelines, and model repository management.\nCuts per-request overhead so you don't over-provision GPUs just to handle bursts. Triton doesn't manage your Kubernetes cluster lifecycle; it makes the inference process itself fast and well-utilized.\n\n3. KServe — Kubernetes control plane & serving lifecycleUse KServe (not \"Kserver\") when you are running model serving on Kubernetes and need standardized platform-level operations across teams and models.\nGives you declarative InferenceService (and LLM serving) abstractions on top of Kubernetes.\nHandles autoscaling (including scale-to-zero / KEDA patterns), canary rollouts, traffic splitting, ingress/gateway integration, and pre/post-processing pipelines.\nCan actually use Triton (or other runtimes) underneath as the predictor engine.\nThe short version: DCGM monitors and validates the GPU hardware; Triton batches and executes models efficiently on the GPU; KServe orchestrates deployment, routing, and autoscaling across your Kubernetes cluster.\n\nYou don't pick one over the other in a vacuum—most serious GPU platforms combine them, with each owning a clean boundary.\n\n#MLOps #AIEngineering #Inference #Kubernetes #GPU #NVIDIA #Triton #KServe #DCGM #SystemsArchitecture",
+      "images": [
+        "assets/posts/7532386789223743488/image-1.jpg"
+      ],
       "summary_html": "",
       "number": 343
     },
