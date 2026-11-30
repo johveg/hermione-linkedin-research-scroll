@@ -1,5 +1,5 @@
 {
-  "count": 345,
+  "count": 346,
   "posts": [
     {
       "activity_id": "7514914698069434368",
@@ -12,6 +12,22 @@
       "filed_at": "~3w before 2026-11-06",
       "post_text": "𝗚𝗲𝘁𝘁𝗶𝗻𝗴 𝗮𝗻 𝗟𝗟𝗠 𝗿𝘂𝗻𝗻𝗶𝗻𝗴 𝗼𝗻 𝗞𝘂𝗯𝗲𝗿𝗻𝗲𝘁𝗲𝘀 𝘁𝗮𝗸𝗲𝘀 𝗮𝗻 𝗮𝗳𝘁𝗲𝗿𝗻𝗼𝗼𝗻.\nRunning a fleet of them for real users is a different job.\n\nOnce more than one team is calling your models, you have to answer questions like these:\n\n↳ Who is allowed to call which model?\n↳ What stops one team from burning the whole budget?\n↳ Which replica has room in its KV cache for the next request?\n↳ What happens when every GPU is busy, or a node drops halfway through a rollout?\n\nI wrote up a reference architecture that gives each of those problems to the component that's actually good at it:\n\n→ 𝗟𝗶𝘁𝗲𝗟𝗟𝗠: keys, teams, budgets and rate limits\n→ 𝗘𝗻𝘃𝗼𝘆 𝗔𝗜 𝗚𝗮𝘁𝗲𝘄𝗮𝘆: routes by model name and meters tokens\n→ 𝗹𝗹𝗺-𝗱: picks the replica using queue depth, KV cache and prefix-cache locality\n→ 𝗞𝗦𝗲𝗿𝘃𝗲: manages the model lifecycle\n→ 𝘃𝗟𝗟𝗠: generates the tokens\n→ 𝗣𝗿𝗼𝗺𝗲𝘁𝗵𝗲𝘂𝘀 + 𝗞𝗘𝗗𝗔: scale on inference pressure instead of CPU\n\n━━━━━━━━━━\n\n𝗔𝗹𝘀𝗼 𝗶𝗻𝘀𝗶𝗱𝗲:\n✓ Sizing model weights and KV cache together\n✓ Why pods shouldn't pull weights from Hugging Face on every restart\n✓ The metrics worth alerting on\n✓ The order I'd roll it out in (𝘰𝘯𝘦 𝘭𝘢𝘺𝘦𝘳 𝘢𝘵 𝘢 𝘵𝘪𝘮𝘦, 𝘯𝘰𝘵 𝘦𝘷𝘦𝘳𝘺𝘵𝘩𝘪𝘯𝘨 𝘢𝘵 𝘰𝘯𝘤𝘦)\n\nFair warning: it's a 26 minute read, with manifests.\n\n🔗 Link in the first comment 👇\n#Kubernetes #LLM #MLOps #vLLM #KServe #PlatformEngineering",
       "images": [],
+      "summary_html": "",
+      "number": 346
+    },
+    {
+      "activity_id": "7533214404113375232",
+      "title": "Intake LI-000306: MiniMax H3 on ncnn Vulkan (local video+audio generation)",
+      "headline": "😱Holy shit!",
+      "author": "Gurinderjeet Singh",
+      "author_url": "https://in.linkedin.com/in/gurisaroy",
+      "canonical_url": "https://www.linkedin.com/posts/gurisaroy_holy-shit-the-hardware-barrier-for-ai-activity-7533214404113375232-7HcA",
+      "published_at": "2026-11-30T17:04:34.295Z",
+      "filed_at": "2026-11-30T20:41:04Z",
+      "post_text": "😱Holy shit! The hardware barrier for AI video generation has been completely smashed!!\n\nWith just 4GB of RAM + 6GB of VRAM, you can run the unquantized version of MiniMax H3 locally and generate video and stereo audio at the same time!\n\nChina’s open-source legend nihui has released an ncnn Vulkan inference version of MiniMax H3.\n\nNo quantization, no distillation, runs entirely locally, and doesn’t even require an NVIDIA GPU. GPUs from AMD, Intel, and others that support Vulkan can join in too.\n\n▸ Key highlights:\n\n・Preserves the base model’s BF16 precision, with no quantization needed\n\n・Can be tried with as little as 4GB RAM + 6GB VRAM\n\n・Supports Vulkan GPU acceleration, breaking free of the CUDA ecosystem’s limitations\n\n・No extra inference framework dependencies; no need to install CUDA, PyTorch, Python, or FFmpeg\n\n・Supports text-to-video + audio, first/last frames, and multimodal reference inputs\n\n・Supports LoRA, Pika Turbo, and pi-H3 2/4-step accelerated inference\n\n▸ Get started in 3 steps:\n\n1. Go to GitHub Releases and download the portable package for your system.\n\n2. Follow the README to download the model files and put them in the models/h3 directory.\n\n3. Open a terminal and run this command directly:\n\nh3-ncnn-vulkan -p \"your prompt\" -s 640,352 -f 124 -o output.webm\n\nSupports Windows, Linux, and macOS. Everything runs locally, so you don’t need to buy video generation credits.\n\nKeep in mind that the base model files need about 128GB of disk space, and being able to run it with low VRAM doesn’t mean generation will be fast.\n\nUsed to be that even AI image generation was a struggle on a low-end PC, and now it can even generate video and audio together!\n\nIf you love tinkering with local AI, bookmark this now!\n\nRepository link:",
+      "images": [
+        "assets/posts/7533214404113375232/image-1.jpg"
+      ],
       "summary_html": "",
       "number": 345
     },
