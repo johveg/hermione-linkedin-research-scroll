@@ -1,5 +1,5 @@
 {
-  "count": 351,
+  "count": 352,
   "posts": [
     {
       "activity_id": "7514914698069434368",
@@ -12,6 +12,22 @@
       "filed_at": "~3w before 2026-11-06",
       "post_text": "𝗚𝗲𝘁𝘁𝗶𝗻𝗴 𝗮𝗻 𝗟𝗟𝗠 𝗿𝘂𝗻𝗻𝗶𝗻𝗴 𝗼𝗻 𝗞𝘂𝗯𝗲𝗿𝗻𝗲𝘁𝗲𝘀 𝘁𝗮𝗸𝗲𝘀 𝗮𝗻 𝗮𝗳𝘁𝗲𝗿𝗻𝗼𝗼𝗻.\nRunning a fleet of them for real users is a different job.\n\nOnce more than one team is calling your models, you have to answer questions like these:\n\n↳ Who is allowed to call which model?\n↳ What stops one team from burning the whole budget?\n↳ Which replica has room in its KV cache for the next request?\n↳ What happens when every GPU is busy, or a node drops halfway through a rollout?\n\nI wrote up a reference architecture that gives each of those problems to the component that's actually good at it:\n\n→ 𝗟𝗶𝘁𝗲𝗟𝗟𝗠: keys, teams, budgets and rate limits\n→ 𝗘𝗻𝘃𝗼𝘆 𝗔𝗜 𝗚𝗮𝘁𝗲𝘄𝗮𝘆: routes by model name and meters tokens\n→ 𝗹𝗹𝗺-𝗱: picks the replica using queue depth, KV cache and prefix-cache locality\n→ 𝗞𝗦𝗲𝗿𝘃𝗲: manages the model lifecycle\n→ 𝘃𝗟𝗟𝗠: generates the tokens\n→ 𝗣𝗿𝗼𝗺𝗲𝘁𝗵𝗲𝘂𝘀 + 𝗞𝗘𝗗𝗔: scale on inference pressure instead of CPU\n\n━━━━━━━━━━\n\n𝗔𝗹𝘀𝗼 𝗶𝗻𝘀𝗶𝗱𝗲:\n✓ Sizing model weights and KV cache together\n✓ Why pods shouldn't pull weights from Hugging Face on every restart\n✓ The metrics worth alerting on\n✓ The order I'd roll it out in (𝘰𝘯𝘦 𝘭𝘢𝘺𝘦𝘳 𝘢𝘵 𝘢 𝘵𝘪𝘮𝘦, 𝘯𝘰𝘵 𝘦𝘷𝘦𝘳𝘺𝘵𝘩𝘪𝘯𝘨 𝘢𝘵 𝘰𝘯𝘤𝘦)\n\nFair warning: it's a 26 minute read, with manifests.\n\n🔗 Link in the first comment 👇\n#Kubernetes #LLM #MLOps #vLLM #KServe #PlatformEngineering",
       "images": [],
+      "summary_html": "",
+      "number": 352
+    },
+    {
+      "activity_id": "7535121362839896064",
+      "title": "Intake: Zelal Gungordu - fixing a production LLM bug in a day (Airbnb LLM eval, via ByteByteGo)",
+      "headline": "How do you fix a production LLM bug in a day rather than waiting weeks for the next model update?",
+      "author": "Zelal Gungordu",
+      "author_url": "https://www.linkedin.com/in/zelal-gungordu-87b96b1",
+      "canonical_url": "https://www.linkedin.com/posts/zelal-gungordu-87b96b1_airbnbs-same-day-bug-fix-pipeline-for-prod-activity-7535121362839896064-BkOR",
+      "published_at": "2026-12-05T23:22:08.685Z",
+      "filed_at": "2026-12-09T06:10:32Z",
+      "post_text": "How do you fix a production LLM bug in a day rather than waiting weeks for the next model update?\n\nA recent ByteByteGo post describes an interesting approach, drawing on publicly shared details of Airbnb's LLM evaluation and deployment practices.\n\nThe key to this approach isn't primarily faster model training. It's building an evaluation infrastructure reliable enough to support rapid iteration.\n\nA few ideas stand out:\n\n1. Make evaluation reproducible.\nLLM judges can score identical outputs differently across runs. Even LLM-generated reference answers can change between labeling runs.\n\nAirbnb reports that roughly 75% of generated references differed across labeling runs, while judge scores varied by around 1%. When the improvements being measured are often only 1–3%, this creates a real problem.\n\nTheir solution is per-sample caching of reference answers and judge scores, making comparisons reproducible and avoiding unnecessary reevaluation.\n\n2. Treat targeted model corrections like software hotfixes.\nInstead of retraining an entire adapter, Airbnb introduces small LoRA-based micro adapters that target specific failures.\n\nThese patches can be trained in under an hour on a single GPU. They are then evaluated for regressions, canary-deployed, and monitored with automatic rollback.\n\n3. Evaluate the complete production pipeline.\nPassing component-level evaluations doesn't guarantee that the integrated system works correctly.\n\nFailures can emerge at the boundaries between components: language detection, preprocessing, model execution, and serving.\n\nAirbnb therefore runs representative inputs through the complete production path, measuring both answer quality and tail latency. Their test sets also include long-tail cases and regressions from previous incidents.\n\nThe bigger takeaway: Faster model iteration depends on more than faster training. It requires trustworthy measurements, efficient experimentation, and end-to-end validation.\n\nI think this is an important engineering lesson as we move from experimenting with LLMs to operating increasingly complex AI systems in production.\n\nLink: https://lnkd.in/e6_xDd22\n\n#LLM #AIEvaluation #MLOps #SoftwareEngineering",
+      "images": [
+        "assets/posts/7535121362839896064/image-1.jpg"
+      ],
       "summary_html": "",
       "number": 351
     },
