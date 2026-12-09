@@ -1,5 +1,5 @@
 {
-  "count": 354,
+  "count": 355,
   "posts": [
     {
       "activity_id": "7514914698069434368",
@@ -12,6 +12,22 @@
       "filed_at": "~3w before 2026-11-06",
       "post_text": "𝗚𝗲𝘁𝘁𝗶𝗻𝗴 𝗮𝗻 𝗟𝗟𝗠 𝗿𝘂𝗻𝗻𝗶𝗻𝗴 𝗼𝗻 𝗞𝘂𝗯𝗲𝗿𝗻𝗲𝘁𝗲𝘀 𝘁𝗮𝗸𝗲𝘀 𝗮𝗻 𝗮𝗳𝘁𝗲𝗿𝗻𝗼𝗼𝗻.\nRunning a fleet of them for real users is a different job.\n\nOnce more than one team is calling your models, you have to answer questions like these:\n\n↳ Who is allowed to call which model?\n↳ What stops one team from burning the whole budget?\n↳ Which replica has room in its KV cache for the next request?\n↳ What happens when every GPU is busy, or a node drops halfway through a rollout?\n\nI wrote up a reference architecture that gives each of those problems to the component that's actually good at it:\n\n→ 𝗟𝗶𝘁𝗲𝗟𝗟𝗠: keys, teams, budgets and rate limits\n→ 𝗘𝗻𝘃𝗼𝘆 𝗔𝗜 𝗚𝗮𝘁𝗲𝘄𝗮𝘆: routes by model name and meters tokens\n→ 𝗹𝗹𝗺-𝗱: picks the replica using queue depth, KV cache and prefix-cache locality\n→ 𝗞𝗦𝗲𝗿𝘃𝗲: manages the model lifecycle\n→ 𝘃𝗟𝗟𝗠: generates the tokens\n→ 𝗣𝗿𝗼𝗺𝗲𝘁𝗵𝗲𝘂𝘀 + 𝗞𝗘𝗗𝗔: scale on inference pressure instead of CPU\n\n━━━━━━━━━━\n\n𝗔𝗹𝘀𝗼 𝗶𝗻𝘀𝗶𝗱𝗲:\n✓ Sizing model weights and KV cache together\n✓ Why pods shouldn't pull weights from Hugging Face on every restart\n✓ The metrics worth alerting on\n✓ The order I'd roll it out in (𝘰𝘯𝘦 𝘭𝘢𝘺𝘦𝘳 𝘢𝘵 𝘢 𝘵𝘪𝘮𝘦, 𝘯𝘰𝘵 𝘦𝘷𝘦𝘳𝘺𝘵𝘩𝘪𝘯𝘨 𝘢𝘵 𝘰𝘯𝘤𝘦)\n\nFair warning: it's a 26 minute read, with manifests.\n\n🔗 Link in the first comment 👇\n#Kubernetes #LLM #MLOps #vLLM #KServe #PlatformEngineering",
       "images": [],
+      "summary_html": "",
+      "number": 355
+    },
+    {
+      "activity_id": "7536037090850082816",
+      "title": "Intake: Generated ontologies don't help (OntologyBench)",
+      "headline": "it turns out generated ontologies don't help!",
+      "author": "Tamás Diósi-Mákos",
+      "author_url": "https://hu.linkedin.com/in/makostamas",
+      "canonical_url": "https://www.linkedin.com/posts/makostamas_ontology-knowledgegraph-codingagents-activity-7536037090850082816-jxZM",
+      "published_at": "2026-12-08T12:00:55.256Z",
+      "filed_at": "2026-12-09T06:19:58Z",
+      "post_text": "it turns out generated ontologies don't help!\n\nResearchers at The Hong Kong University of Science and Technology released OntologyBench, a benchmark that tests whether agents can build an ontology from raw enterprise data, and whether that ontology then helps them answer questions. It has 109 data units, each with a human-verified gold ontology, and 311 analytical questions.\n\nThe gold ontology helped every solver, by 8.2 to 13.2 points over raw files. An ontology the solver built for itself did not. Claude Code with Opus 5.5 went from 86.5 to 88.0, which is not significant, and Codex with GPT-6.1-sol fell from 86.9 to 84.6.\n\nWrong joins are a large part of the reason. A join path that looks right is easy to follow, and in over a third of the cases where gold beat the self-built ontology, the solver had the right answer on raw files alone.\n\nThe coding agents still built better ontologies than the dedicated tools, because they profile the data with code and check their own output.\n\nClaude Code reached 0.59 on the objective score and Codex 0.57, against 0.32 for the best OGDA setup and 0.26 for NVIDIA's Auto Ontology.\n\nEven so, the best agents leave over 40% of the score unrealized, and letting them repair the ontology did not improve accuracy on unseen questions.\n\nSo before an agent-built ontology goes into use, have the team check its joins against the raw data and compare answers with and without it.\n\nThe code is Apache-2.0, and the paper and repo appeared on 7 December.\n\nhttps://lnkd.in/d8mx4BG4\n#ontology #knowledgegraph #codingagents",
+      "images": [
+        "assets/posts/7536037090850082816/image-1.jpg"
+      ],
       "summary_html": "",
       "number": 354
     },
